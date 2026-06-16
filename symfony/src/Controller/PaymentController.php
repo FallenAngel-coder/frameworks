@@ -17,6 +17,38 @@ class PaymentController extends AbstractController
             'method' => 'card',
             'description' => 'Payment for order #1001'
         ],
+        2 => [
+            'id' => 2,
+            'amount' => 2500,
+            'currency' => 'UAH',
+            'status' => 'paid',
+            'method' => 'cash',
+            'description' => 'Payment for order #1002'
+        ],
+        3 => [
+            'id' => 3,
+            'amount' => 3200,
+            'currency' => 'USD',
+            'status' => 'pending',
+            'method' => 'card',
+            'description' => 'Payment for order #1003'
+        ],
+        4 => [
+            'id' => 4,
+            'amount' => 780,
+            'currency' => 'UAH',
+            'status' => 'failed',
+            'method' => 'bank_transfer',
+            'description' => 'Payment for order #1004'
+        ],
+        5 => [
+            'id' => 5,
+            'amount' => 4500,
+            'currency' => 'EUR',
+            'status' => 'paid',
+            'method' => 'paypal',
+            'description' => 'Payment for order #1005'
+        ],
     ];
 
     public function index(): JsonResponse
