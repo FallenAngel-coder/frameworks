@@ -1,0 +1,81 @@
+{
+  "info": {
+    "_postman_id": "53282742-344c-43df-b610-1597373f3285",
+    "name": "Symfony Payment CRUD",
+    "description": "# Symfony Payment CRUD API - Лаетін Дмитро ІПЗ-24-1\n\nЦя колекція містить документацію та запити для тестування CRUD операцій Payment у Symfony.\n\n## Базовий URL\n\n[http://127.0.0.1:8000](http://127.0.0.1:8000)\n\n## Ресурс\n\nPayment — платіж.\n\n## Поля Payment\n\n- id — унікальний ідентифікатор платежу\n    \n- amount — сума платежу\n    \n- currency — валюта платежу, наприклад UAH\n    \n- status — статус платежу, наприклад pending або paid\n    \n- method — метод оплати, наприклад card або cash\n    \n- description — короткий опис платежу\n    \n\n## Доступні endpoints\n\n| Метод | Endpoint | Опис |\n| --- | --- | --- |\n| GET | /api/payments | Отримати всі платежі |\n| GET | /api/payments/{id} | Отримати платіж за ID |\n| POST | /api/payments | Створити новий платіж |\n| PATCH | /api/payments/{id} | Оновити платіж |\n| DELETE | /api/payments/{id} | Видалити платіж |",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50143535",
+    "_collection_link": "https://go.postman.co/collection/50143535-53282742-344c-43df-b610-1597373f3285?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET all payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "# GET all payments\n\nПовертає список усіх платежів.\n\n## Метод\n\nGET\n\n## URL\n\n[http://127.0.0.1:8000/api/payments](http://127.0.0.1:8000/api/payments)\n\n## Успішна відповідь\n\nСтатус: 200 OK\n\n``` json\n[\n  {\n    \"id\": 1,\n    \"amount\": 1500,\n    \"currency\": \"UAH\",\n    \"status\": \"pending\",\n    \"method\": \"card\",\n    \"description\": \"Payment for order #1001\"\n  }\n]\n\n ```"
+      },
+      "response": []
+    },
+    {
+      "name": "GET payment by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "# GET payment by ID\n\nПовертає один платіж за його ID.\n\n## Метод\n\nGET\n\n## URL\n\n[http://127.0.0.1:8000/api/payments/1](http://127.0.0.1:8000/api/payments/1)\n\n## Path parameters\n\n| Назва | Тип | Обов'язково | Опис |\n| --- | --- | --- | --- |\n| id | integer | так | ID платежу |\n\n## Успішна відповідь\n\nСтатус: 200 OK\n\n``` json\n{\n  \"id\": 1,\n  \"amount\": 1500,\n  \"currency\": \"UAH\",\n  \"status\": \"pending\",\n  \"method\": \"card\",\n  \"description\": \"Payment for order #1001\"\n}\n\n ```\n\n## Відповідь з помилкою\n\nСтатус: 404 Not Found\n\n``` json\n{\n  \"message\": \"Payment not found\"\n}\n\n ```"
+      },
+      "response": []
+    },
+    {
+      "name": "POST create payment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 2500,\r\n  \"currency\": \"UAH\",\r\n  \"status\": \"pending\",\r\n  \"method\": \"card\",\r\n  \"description\": \"Symfony payment test\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/payments",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "payments"
+          ]
+        },
+        "description": "# POST create payment\n\nСтворює новий платіж.\n\n## Метод\n\nPOST\n\n## URL\n\n[http://127.0.0.1:8000/api/payments](http://127.0.0.1:8000/api/payments)\n\n## Тіло запиту\n\n``` json\n{\n  \"amount\": 2500,\n  \"currency\": \"UAH\",\n  \"status\": \"pending\",\n  \"method\": \"card\",\n  \"description\": \"Symfony payment test\"\n}\n\n ```\n\n## Поля запиту\n\n| Поле | Тип | Обов'язково | Опис |\n| --- | --- | --- | --- |\n| amount | number | так | Сума платежу |\n| currency | string | так | Валюта платежу |\n| status | string | так | Статус платежу |\n| method | string | так | Метод оплати |\n| description | string | ні | Опис платежу |\n\n## Успішна відповідь\n\nСтатус: 201 Created\n\n``` json\n{\n  \"id\": 2,\n  \"amount\": 2500,\n  \"currency\": \"UAH\",\n  \"status\": \"pending\",\n  \"method\": \"card\",\n  \"description\": \"Symfony payment test\"\n}\n\n ```"
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH update payment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "# PATCH update payment\n\nОновлює існуючий платіж за ID.\n\n## Метод\n\nPATCH\n\n## URL\n\n[http://127.0.0.1:8000/api/payments/1](http://127.0.0.1:8000/api/payments/1)\n\n## Path parameters\n\n| Назва | Тип | Обов'язково | Опис |\n| --- | --- | --- | --- |\n| id | integer | так | ID платежу |\n\n## Тіло запиту\n\n``` json\n{\n  \"status\": \"paid\"\n}\n\n ```\n\n## Успішна відповідь\n\nСтатус: 200 OK\n\n``` json\n{\n  \"id\": 1,\n  \"amount\": 1500,\n  \"currency\": \"UAH\",\n  \"status\": \"paid\",\n  \"method\": \"card\",\n  \"description\": \"Payment for order #1001\"\n}\n\n ```\n\n## Відповідь з помилкою\n\nСтатус: 404 Not Found\n\n``` json\n{\n  \"message\": \"Payment not found\"\n}\n\n ```"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE payment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "# DELETE payment\n\nВидаляє платіж за ID.\n\n## Метод\n\nDELETE\n\n## URL\n\n[http://127.0.0.1:8000/api/payments/1](http://127.0.0.1:8000/api/payments/1)\n\n## Path parameters\n\n| Назва | Тип | Обов'язково | Опис |\n| --- | --- | --- | --- |\n| id | integer | так | ID платежу |\n\n## Успішна відповідь\n\nСтатус: 200 OK\n\n``` json\n{\n  \"message\": \"Payment deleted\"\n}\n\n ```\n\n## Відповідь з помилкою\n\nСтатус: 404 Not Found\n\n``` json\n{\n  \"message\": \"Payment not found\"\n}\n\n ```"
+      },
+      "response": []
+    }
+  ]
+}

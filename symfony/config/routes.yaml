@@ -1,0 +1,27 @@
+#index:
+#    path: /
+#    controller: App\Controller\DefaultController::index
+payment_index:
+    path: /api/payments
+    controller: App\Controller\PaymentController::index
+    methods: [GET]
+
+payment_show:
+    path: /api/payments/{id}
+    controller: App\Controller\PaymentController::show
+    methods: [GET]
+
+payment_store:
+    path: /api/payments
+    controller: App\Controller\PaymentController::store
+    methods: [POST]
+
+payment_update:
+    path: /api/payments/{id}
+    controller: App\Controller\PaymentController::update
+    methods: [PATCH]
+
+payment_delete:
+    path: /api/payments/{id}
+    controller: App\Controller\PaymentController::delete
+    methods: [DELETE]
